@@ -1286,5 +1286,115 @@ if(!lsG(CHAVE)){let t=0;const tenta=()=>{if(ativo)return;if(T.pronto&&!T.pronto(
 })();
 
 </script>
+
+<script>window.MANUAL={
+ titulo:'Indicadores de Meio Ambiente',
+ resumo:'Registrar as vistorias de Meio Ambiente por gerência. O que for registrado vai para o IP do mês.',
+ paraQue:'Registra as vistorias dos indicadores de Meio Ambiente (aceiros, resíduos, caixas SAO, Ringelmann, captação e outros) de cada gerência. A avaliação é <b>por amostragem</b>: o time de Meio Ambiente escolhe o que vistoriar no mês. Mês sem vistoria conta como 0 de 0 (100%).',
+ quem:'<b>Time de Meio Ambiente:</b> registra as vistorias e as evidências.',
+ tarefas:[
+  {t:'1. Escolher o mês e o indicador',passos:[
+   'Clique no <b>mês</b> no topo (ou use as setas ‹ ›).',
+   'Use <b>Precisam de vistoria</b> para ver o que falta, ou filtre por <b>gerência</b>.',
+   'Cada linha é um indicador configurado para a gerência no IP.']},
+  {t:'2. Registrar a vistoria',passos:[
+   'Na linha, clique no botão de registro. A gerência e o indicador já vêm preenchidos.',
+   'Informe a <b>data da vistoria</b>, o <b>ponto avaliado</b>, quantos foram <b>avaliados</b> e quantos estavam <b>conformes</b>.',
+   'Cole o <b>link da evidência</b> (fotos, relatório) e, se precisar, observações.',
+   'Clique em <b>Salvar</b>.'],
+   dica:'Avaliados × conformes é o que vai para o IP: por exemplo, 4 caixas SAO avaliadas e 3 conformes = 3 de 4.'},
+  {t:'3. Ver ou corrigir vistorias registradas',passos:[
+   'Clique na linha do indicador para abrir o painel.',
+   'O painel mostra as vistorias do mês com <b>Editar</b>, <b>Ver evidência</b> e <b>Excluir</b>.',
+   'Logo depois de salvar ou excluir, também dá para usar <b>Desfazer</b> no aviso de baixo.']},
+  {t:'4. Ver o resultado da safra',passos:[
+   'Abra a <b>Visão da safra</b>.',
+   'Ela mostra cada gerência e indicador mês a mês, do jeito que vai para o IP.',
+   'Use <b>Exportar</b> para levar para o Excel.']}
+ ],
+ duvidas:[
+  {p:'O indicador não aparece para a gerência.',r:'Ele só aparece se estiver configurado para a gerência no IP. Fale com a administradora do SSMA.'},
+  {p:'Preciso vistoriar todas as gerências todo mês?',r:'Não. A avaliação é por amostragem, escolhida pelo time de Meio Ambiente.'}
+ ]};</script>
+<style id="manual-css">
+#man-fundo{position:fixed;inset:0;background:rgba(0,28,34,.45);z-index:400;opacity:0;pointer-events:none;transition:opacity .2s}
+#man-fundo.on{opacity:1;pointer-events:auto}
+#man{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);background:#fff;color:#1d2b25;z-index:401;transform:translateX(105%);transition:transform .22s ease;display:flex;flex-direction:column;box-shadow:-8px 0 24px rgba(0,0,0,.18);font-family:'Open Sans',Arial,sans-serif}
+#man.on{transform:none}
+#man .m-top{background:#07583C;color:#fff;padding:14px 18px;display:flex;align-items:flex-start;gap:12px;border-bottom:3px solid #B3DD64}
+#man .m-top h2{margin:0;font-size:17px;font-weight:700;line-height:1.25}
+#man .m-top p{margin:3px 0 0;font-size:12.5px;opacity:.85}
+#man .m-x{margin-left:auto;background:none;border:1px solid rgba(255,255,255,.4);color:#fff;width:30px;height:30px;border-radius:3px;font-size:18px;cursor:pointer;line-height:1}
+#man .m-corpo{overflow:auto;padding:14px 18px 22px;flex:1;font-size:13.5px;line-height:1.5}
+#man h3{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#07583C;margin:18px 0 8px;font-weight:700}
+#man h3:first-child{margin-top:4px}
+#man .m-box{background:#f3f7f5;border-left:3px solid #07583C;padding:10px 12px;margin:0 0 6px}
+#man .m-box b{color:#07583C}
+#man details{border:1px solid #dfe7e3;margin:0 0 8px;background:#fff}
+#man summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;display:flex;gap:10px;align-items:center}
+#man summary::-webkit-details-marker{display:none}
+#man summary::before{content:'›';font-size:18px;color:#07583C;transition:transform .15s;width:10px}
+#man details[open] summary::before{transform:rotate(90deg)}
+#man details[open] summary{border-bottom:1px solid #dfe7e3;background:#f7faf8}
+#man ol{margin:10px 12px 12px 34px;padding:0}
+#man ol li{margin:0 0 7px;padding-left:4px}
+#man .m-dica{margin:0 12px 12px;padding:8px 10px;background:#fff8ea;border-left:3px solid #FDB952;font-size:12.5px}
+#man dl{margin:0}
+#man dt{font-weight:700;margin:10px 0 2px}
+#man dd{margin:0 0 4px;color:#3d4c45}
+#man .m-pe{border-top:1px solid #dfe7e3;padding:12px 18px;display:flex;gap:8px;justify-content:flex-end;background:#fafcfb}
+#man .m-pe button{height:34px;padding:0 14px;border-radius:3px;font:600 13px 'Open Sans',Arial,sans-serif;cursor:pointer}
+#man .m-pri{background:#07583C;color:#fff;border:1px solid #07583C}
+#man .m-sec{background:#fff;color:#07583C;border:1px solid #b9cbc2}
+[data-tema="escuro"] #man{background:#13262b;color:#e4ece8}
+[data-tema="escuro"] #man .m-box{background:#1b3238}
+[data-tema="escuro"] #man details{background:#13262b;border-color:#2c454b}
+[data-tema="escuro"] #man details[open] summary{background:#1b3238;border-color:#2c454b}
+[data-tema="escuro"] #man h3,[data-tema="escuro"] #man .m-box b,[data-tema="escuro"] #man summary::before{color:#B3DD64}
+[data-tema="escuro"] #man dd{color:#b9c8c1}
+[data-tema="escuro"] #man .m-dica{background:#3a3120;color:#f1e6cf}
+[data-tema="escuro"] #man .m-pe{background:#102024;border-color:#2c454b}
+[data-tema="escuro"] #man .m-sec{background:transparent;color:#B3DD64;border-color:#3f5a60}
+@media print{body>*:not(#man){display:none!important}#man{position:static;transform:none;width:auto;box-shadow:none}#man .m-pe,#man .m-x{display:none}#man details{break-inside:avoid}#man details>*{display:block}}
+</style>
+<script>
+/* =====================================================================
+   COMO USAR — passo a passo escrito (complementa o tour guiado)
+   Cada tela define window.MANUAL = { titulo, resumo, paraQue, quem, tarefas:[{t, passos:[], dica}], duvidas:[{p, r}] }
+   O botão "Como usar" da barra verde abre este painel; o tour continua disponível pelo botão do rodapé.
+   ===================================================================== */
+(function(){
+const M=window.MANUAL;if(!M)return;
+let el,fundo;
+function monta(){
+  if(el)return;
+  fundo=document.createElement('div');fundo.id='man-fundo';fundo.onclick=fecha;document.body.appendChild(fundo);
+  el=document.createElement('aside');el.id='man';el.setAttribute('role','dialog');el.setAttribute('aria-label','Como usar');
+  el.innerHTML=`<div class="m-top"><div><h2>Como usar — ${M.titulo}</h2><p>${M.resumo||''}</p></div><button class="m-x" aria-label="Fechar">×</button></div>
+   <div class="m-corpo">
+    <h3>Para que serve</h3><div class="m-box">${M.paraQue}</div>
+    ${M.quem?`<h3>Quem usa</h3><div class="m-box">${M.quem}</div>`:''}
+    <h3>Passo a passo</h3>
+    ${M.tarefas.map((t,k)=>`<details${k===0?' open':''}><summary>${t.t}</summary><ol>${t.passos.map(p=>`<li>${p}</li>`).join('')}</ol>${t.dica?`<div class="m-dica"><b>Dica:</b> ${t.dica}</div>`:''}</details>`).join('')}
+    ${M.duvidas&&M.duvidas.length?`<h3>Dúvidas frequentes</h3><dl>${M.duvidas.map(d=>`<dt>${d.p}</dt><dd>${d.r}</dd>`).join('')}</dl>`:''}
+   </div>
+   <div class="m-pe"><button class="m-sec" data-m="imprimir">Imprimir</button>${window.abrirGuia?'<button class="m-sec" data-m="tour">Ver o tour na tela</button>':''}<button class="m-pri" data-m="fechar">Entendi</button></div>`;
+  document.body.appendChild(el);
+  el.querySelector('.m-x').onclick=fecha;
+  el.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const a=b.dataset.m;
+    if(a==='fechar')fecha();
+    else if(a==='tour'){fecha();setTimeout(()=>window.abrirGuia&&window.abrirGuia(),250)}
+    else if(a==='imprimir'){el.querySelectorAll('details').forEach(d=>d.open=true);window.print()}});
+}
+function abre(){monta();fundo.classList.add('on');el.classList.add('on');setTimeout(()=>el.querySelector('.m-x').focus(),50)}
+function fecha(){if(!el)return;fundo.classList.remove('on');el.classList.remove('on')}
+window.abrirComoUsar=abre;
+// O botão "Como usar" passa a abrir o passo a passo (o tour fica no rodapé do painel)
+document.addEventListener('click',e=>{const b=e.target.closest('.guia-btn');if(!b)return;e.preventDefault();e.stopImmediatePropagation();abre()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el&&el.classList.contains('on')){e.stopImmediatePropagation();fecha()}},true);
+const marca=()=>{const b=document.querySelector('.ssma-shell .guia-btn');if(b)b.title='Passo a passo desta tela'};marca();setTimeout(marca,1500);
+})();
+</script>
+
 </body>
 </html>
